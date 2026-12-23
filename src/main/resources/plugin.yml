@@ -1,0 +1,11 @@
+name: TudyPing
+version: '${version}'
+main: com.tudysmp.tudyping.TudyPingPlugin
+api-version: '26.4.1'
+description: Oyuncuların anlık ping değerini gösteren eklenti.
+authors:
+  - tudy314
+commands:
+  ping:
+    description: Anlık ping değerini gösterir.
+    usage: /ping
