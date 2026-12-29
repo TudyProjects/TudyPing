@@ -1,0 +1,11 @@
+# TudyPing Mesaj Yapılandırması (Türkçe)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  ping-self:
+    type: CHAT
+    text: "<gray>Ping değerin: <aqua><ping> ms</aqua></gray>"

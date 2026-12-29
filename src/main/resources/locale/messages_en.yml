@@ -1,0 +1,11 @@
+# TudyPing Messages (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+
+  ping-self:
+    type: CHAT
+    text: "<gray>Your ping: <aqua><ping> ms</aqua></gray>"

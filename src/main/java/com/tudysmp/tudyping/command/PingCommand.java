@@ -1,7 +1,7 @@
 package com.tudysmp.tudyping.command;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
+import com.tudysmp.tudyping.service.MessageService;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -9,6 +9,12 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 public final class PingCommand implements CommandExecutor {
+
+    private final MessageService messageService;
+
+    public PingCommand(MessageService messageService) {
+        this.messageService = messageService;
+    }
 
     @Override
     public boolean onCommand(
@@ -18,17 +24,12 @@ public final class PingCommand implements CommandExecutor {
             @NotNull String[] args
     ) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(
-                    Component.text("Bu komut sadece oyuncular tarafından kullanılabilir.", NamedTextColor.GRAY)
-            );
+            messageService.send(sender, "only-players");
             return true;
         }
 
         int ping = player.getPing();
-        Component message = Component.text("Ping değerin: ", NamedTextColor.GRAY)
-                .append(Component.text(ping + " ms", NamedTextColor.AQUA));
-
-        player.sendMessage(message);
+        messageService.send(player, "ping-self", Placeholder.unparsed("ping", String.valueOf(ping)));
         return true;
     }
 }
